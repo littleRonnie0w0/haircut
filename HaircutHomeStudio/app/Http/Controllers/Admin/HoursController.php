@@ -41,7 +41,7 @@ class HoursController extends Controller
                 $fin = $inicio->addMinutes(max(60, $reserva->servicio->duracion_min));
                 $items[] = [
                     'ids' => [$reserva->getKey()],
-                    'cliente' => $reserva->usuario->nombre,
+                    'cliente' => $reserva->nombreCliente(),
                     'servicio' => $reserva->servicio->nombre,
                     'lugar' => $reserva->lugar,
                     'inicio' => $inicio,

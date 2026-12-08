@@ -7,8 +7,12 @@
 @endphp
 
 @section('content')
+<header class="catalog-toolbar avail-intro">
+    <div><p class="hours-kicker">Agenda del peluquero</p><h2>Horas</h2></div>
+    <a class="btn btn-primary" href="{{ route('peluquero.horas.create') }}">Agregar cita <span aria-hidden="true">+</span></a>
+</header>
 @if(!$featuredDate)
-    <section class="card"><h2>Horas</h2><p>No hay horas agendadas hacia adelante. Las de días que ya terminaron se ocultan solas.</p></section>
+    <section class="card"><h3>Próximas citas</h3><p>No hay horas agendadas hacia adelante. Las de días que ya terminaron se ocultan solas.</p></section>
 @else
     @php($featured = $porDia[$featuredDate])
     <section class="card hours-featured" data-hours-day>

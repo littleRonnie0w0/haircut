@@ -6,8 +6,13 @@
 @endphp
 <section class="card">
     <h2>Mis Reservas</h2>
+    <x-booking-search :action="route('reservas.index')" :q="$q" label="Servicio" placeholder="Busca por servicio" />
     @if($reservas->isEmpty())
-        <p>Aún no tienes reservas. <a href="{{ route('reservas.create') }}">Crea la primera</a>.</p>
+        @if($reservas->currentPage() > 1 || $q !== '')
+            <p>No hay reservas en esta página para la búsqueda indicada.</p>
+        @else
+            <p>Aún no tienes reservas. <a href="{{ route('reservas.create') }}">Crea la primera</a>.</p>
+        @endif
     @else
         <table class="stack-table">
             <thead><tr><th>Fecha / Hora</th><th>Servicio</th><th>Lugar</th><th>Estado</th><th>Acción</th></tr></thead>
@@ -55,5 +60,6 @@
         </table>
         <p class="hint">El pago es presencial. Puedes cancelar hasta 10 minutos antes de la hora.</p>
     @endif
+    <x-list-pager :items="$reservas" />
 </section>
 @endsection

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Reserva;
 use App\Models\Servicio;
+use App\Models\TipoReserva;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
@@ -11,6 +12,12 @@ use Illuminate\Support\Collection;
 class AvailabilityService
 {
     public function __construct(private readonly AvailabilityStore $store) {}
+
+    public function bloquearAgenda(): void
+    {
+        // Un solo profesional: ambas vías de alta bloquean la misma fila incluso en un día sin citas.
+        TipoReserva::query()->whereKey(1)->lockForUpdate()->firstOrFail();
+    }
 
     public function configuracion(): object
     {

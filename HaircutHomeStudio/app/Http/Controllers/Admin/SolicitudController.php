@@ -18,17 +18,23 @@ class SolicitudController extends Controller
         private readonly MessagingService $messaging,
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
         $this->workflow->actualizarRealizadas();
 
+        $q = trim($request->validate(['q' => ['nullable', 'string', 'max:100']])['q'] ?? '');
         return view('admin.solicitudes', [
+            'q' => $q,
             'solicitudes' => Reserva::query()
                 ->with(['usuario', 'servicio', 'estadoReserva', 'detalleReserva'])
                 ->conEstado('pendiente')
+                ->when($q !== '', fn ($query) => $query->where(fn ($match) => $match
+                    ->whereHas('usuario', fn ($u) => $u->where('nombre_usuario', 'like', "%{$q}%"))
+                    ->orWhereHas('servicio', fn ($s) => $s->where('nombre_servicio', 'like', "%{$q}%"))))
                 ->orderBy('fecha')
                 ->orderBy('hora')
-                ->get(),
+                ->orderBy('id_reserva')
+                ->paginate(10)->appends(['q' => $q]),
         ]);
     }
 

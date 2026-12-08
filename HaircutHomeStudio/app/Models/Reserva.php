@@ -30,7 +30,12 @@ class Reserva extends Model
 
     protected $table = 'RESERVA';
 
-    protected $fillable = ['hora', 'fecha', 'foto', 'imagen_simulada', 'id_usuario', 'id_estado_reserva', 'id_tipo_reserva'];
+    protected $fillable = ['hora', 'fecha', 'foto', 'imagen_simulada', 'id_usuario', 'nombre_invitado', 'id_estado_reserva', 'id_tipo_reserva'];
+
+    public function nombreCliente(): string
+    {
+        return $this->usuario?->nombre ?? (string) $this->nombre_invitado;
+    }
 
     protected $hidden = ['imagen_simulada'];
 

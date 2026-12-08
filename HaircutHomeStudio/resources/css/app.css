@@ -3089,6 +3089,21 @@ body.app-page .card table:not(.book-cal) {
   gap: 16px;
 }
 
+.staff-booking { max-width: 54rem; }
+.staff-booking .avail-card + .avail-card { margin-top: 16px; scroll-margin-top: 8rem; }
+.staff-booking .avail-card > .hint { margin-bottom: 1.25rem; }
+.staff-booking .chip-grid { margin: .35rem 0 1rem; }
+.staff-booking .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.staff-booking [data-client-field][hidden] { display: none; }
+.staff-booking .field { min-width: 0; }
+.booking-search, .booking-pager { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.booking-search .catalog-search-wrap { flex: 1 1 14rem; }
+.booking-pager { justify-content: center; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.booking-pager .hint { margin: 0; }
+@media (max-width: 639px) {
+  .staff-booking .avail-times { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
 .avail-card {
   background: #fff;
   border-radius: 20px;

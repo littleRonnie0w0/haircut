@@ -37,8 +37,8 @@ class ReportController extends Controller
                     fputcsv($salida, [
                         $reserva->fecha->format('Y-m-d'),
                         $this->rango($reserva),
-                        $reserva->usuario->nombre,
-                        $reserva->usuario->email,
+                        $reserva->nombreCliente(),
+                        $reserva->usuario?->email ?? '',
                         $reserva->servicio->categoria->nombre,
                         $reserva->servicio->nombre,
                         Format::lugar($reserva->lugar),
@@ -168,7 +168,7 @@ class ReportController extends Controller
                 $valores = [
                     $reserva->fecha->format('d/m/Y'),
                     $this->rango($reserva),
-                    $reserva->usuario->nombre,
+                    $reserva->nombreCliente(),
                     $reserva->servicio->categoria->nombre.' — '.$reserva->servicio->nombre,
                     Format::estado($reserva->estado),
                 ];

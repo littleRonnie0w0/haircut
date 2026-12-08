@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AvailabilityController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HoursController;
+use App\Http\Controllers\Admin\StaffBookingController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SolicitudController;
@@ -98,6 +99,8 @@ Route::middleware(['auth', 'role:peluquero', 'session.cache'])->prefix('admin')-
     Route::get('/solicitudes', [SolicitudController::class, 'index'])->name('solicitudes.index');
     Route::patch('/solicitudes/{reserva}', [SolicitudController::class, 'update'])->name('solicitudes.update');
     Route::get('/horas', [HoursController::class, 'index'])->name('horas.index');
+    Route::get('/horas/nueva', [StaffBookingController::class, 'create'])->name('horas.create');
+    Route::post('/horas', [StaffBookingController::class, 'store'])->name('horas.store');
     Route::patch('/horas', [HoursController::class, 'update'])->name('horas.update');
     Route::get('/reportes', [ReportController::class, 'export'])->name('reportes.export');
 });

@@ -5,9 +5,13 @@
     $media = app(\App\Services\MediaService::class);
 @endphp
 <section class="card">
-    <h2>Solicitudes Pendientes</h2>
+    <header class="catalog-toolbar avail-intro">
+        <div><p class="hours-kicker">Agenda del peluquero</p><h2>Solicitudes Pendientes</h2></div>
+        <a class="btn btn-primary" href="{{ route('peluquero.horas.create') }}">Agregar cita <span aria-hidden="true">+</span></a>
+    </header>
+    <x-booking-search :action="route('peluquero.solicitudes.index')" :q="$q" label="Cliente o servicio" placeholder="Busca por cliente o servicio" />
     @if($solicitudes->isEmpty())
-        <p>No hay solicitudes pendientes.</p>
+        <p>{{ $solicitudes->currentPage() > 1 ? 'No quedan solicitudes en esta página.' : ($q !== '' ? 'No hay solicitudes que coincidan con la búsqueda.' : 'No hay solicitudes pendientes.') }}</p>
     @else
         <table class="stack-table">
             <thead><tr><th>Cliente</th><th>Servicio</th><th>Lugar</th><th>Fecha / Hora</th><th>Foto</th><th>Acción</th></tr></thead>
@@ -49,5 +53,6 @@
         </table>
         <p class="hint">Al confirmar, la hora queda reservada de forma definitiva. Al rechazar, el cupo se libera de inmediato.</p>
     @endif
+    <x-list-pager :items="$solicitudes" />
 </section>
 @endsection

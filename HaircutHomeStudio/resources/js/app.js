@@ -1409,6 +1409,24 @@ function initPasswordToggles() {
 	});
 }
 
+function initStaffBooking() {
+	const form = document.querySelector('[data-staff-booking]');
+	if (!form) return;
+	const syncClientFields = () => {
+		const type = form.querySelector('input[name="cliente"]:checked')?.value;
+		form.querySelectorAll('[data-client-field]').forEach((field) => {
+			const active = field.dataset.clientField === type;
+			field.hidden = !active;
+			const input = field.querySelector('input');
+			input.disabled = !active;
+			input.required = active;
+		});
+	};
+	form.querySelectorAll('input[name="cliente"]').forEach((option) => option.addEventListener('change', syncClientFields));
+	syncClientFields();
+}
+
+initStaffBooking();
 initReveal();
 initNavigation();
 initLoader();

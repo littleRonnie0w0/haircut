@@ -37,6 +37,7 @@ class ReservationController extends Controller
 
         $this->workflow->actualizarRealizadas();
 
+        $q = trim($request->validate(['q' => ['nullable', 'string', 'max:100']])['q'] ?? '');
         $reservas = Reserva::query()
             ->with(['servicio', 'estadoReserva', 'tipoReserva'])
             ->where('id_usuario', $request->user()->id_usuario)
@@ -45,9 +46,11 @@ class ReservationController extends Controller
             })
             ->orderByDesc('fecha')
             ->orderByDesc('hora')
-            ->get();
+            ->orderByDesc('id_reserva')
+            ->when($q !== '', fn ($query) => $query->whereHas('servicio', fn ($s) => $s->where('nombre_servicio', 'like', "%{$q}%")))
+            ->paginate(10)->appends(['q' => $q]);
 
-        return view('reservas.index', compact('reservas'));
+        return view('reservas.index', compact('reservas', 'q'));
     }
 
     public function create(Request $request): View|RedirectResponse
@@ -193,7 +196,7 @@ class ReservationController extends Controller
 
         try {
             DB::transaction(function () use ($request, $datos, $servicio, &$foto, &$rutasFoto, &$imagenSimulada): void {
-                Reserva::query()->whereDate('fecha', $datos['fecha'])->lockForUpdate()->get();
+                $this->availability->bloquearAgenda();
                 if (! in_array($datos['hora'], $this->availability->slotsDisponibles($datos['fecha'], $servicio), true)) {
                     throw new DomainException('La hora seleccionada ya no está disponible.');
                 }
