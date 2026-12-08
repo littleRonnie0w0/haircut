@@ -31,15 +31,20 @@
                     <td data-label="Lugar">{{ \App\Support\Format::lugar($solicitud->lugar) }}</td>
                     <td data-label="Fecha / Hora">{{ $solicitud->fecha->format('d/m') }} · {{ substr($solicitud->hora, 0, 5) }}</td>
                     <td data-label="Foto">
-                        @foreach($fotoUrls as $i => $fotoUrl)
-                            <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $fotoUrl }}" data-gallery-alt="Referencia {{ $i + 1 }} de {{ $cliente }}" data-no-loader>Referencia {{ count($fotoUrls) > 1 ? $i + 1 : '' }}</button>
-                        @endforeach
-                        @if($simUrl)
-                            <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $simUrl }}" data-gallery-alt="Simulación IA de {{ $cliente }}" data-no-loader>Simulación IA</button>
-                        @endif
-                        @if($fotoUrls === [] && ! $simUrl)
-                            <span class="hint">(sin foto)</span>
-                        @endif
+                        <div class="stack-value">
+                            @if($fotoUrls !== [] || $simUrl)
+                                <div class="media-links">
+                                    @foreach($fotoUrls as $i => $fotoUrl)
+                                        <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $fotoUrl }}" data-gallery-alt="Referencia {{ $i + 1 }} de {{ $cliente }}" data-no-loader>Referencia{{ count($fotoUrls) > 1 ? ' '.($i + 1) : '' }}</button>
+                                    @endforeach
+                                    @if($simUrl)
+                                        <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $simUrl }}" data-gallery-alt="Simulación IA de {{ $cliente }}" data-no-loader>Simulación IA</button>
+                                    @endif
+                                </div>
+                            @else
+                                <span class="hint">(sin foto)</span>
+                            @endif
+                        </div>
                     </td>
                     <td data-label="Acción">
                         <div class="actions">

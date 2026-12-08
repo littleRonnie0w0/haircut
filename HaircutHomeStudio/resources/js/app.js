@@ -67,9 +67,13 @@ function initLoader() {
 	hide();
 	window.addEventListener('pageshow', hide);
 	window.addEventListener('pagehide', hide);
+	window.addEventListener('load', hide);
+	window.addEventListener('pageshow', () => window.setTimeout(hide, 0));
 	document.addEventListener('visibilitychange', () => {
 		if (document.visibilityState === 'visible') hide();
 	});
+	// Si la navegación se cancela o queda a medias, no dejar el overlay colgado.
+	window.setTimeout(hide, 8000);
 
 	initRoleDefaultNavigation();
 
@@ -1263,9 +1267,19 @@ function initRoleDefaultNavigation() {
 		return false;
 	};
 
+	const syncBackVisibility = () => {
+		if (!back) return;
+		const atHome = isAtRoleHome() && !window.location.search;
+		back.hidden = atHome;
+		back.setAttribute('aria-hidden', atHome ? 'true' : 'false');
+		back.tabIndex = atHome ? -1 : 0;
+	};
+	syncBackVisibility();
+
 	// Botón del menú: siempre a la página por defecto del rol.
 	back?.addEventListener('click', (event) => {
 		event.preventDefault();
+		if (isAtRoleHome() && !window.location.search) return;
 		goRoleHome(false);
 	});
 

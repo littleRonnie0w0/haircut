@@ -1985,14 +1985,22 @@ body.confirm-open {
   gap: 12px;
 }
 
+.auth-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
 .auth-field input {
   width: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 14px 16px;
   border: 1px solid #eadfd6;
   border-radius: 12px;
   background: #fff;
   font-size: 0.95rem;
+  box-sizing: border-box;
 }
 
 .auth-field input:focus {
@@ -3002,6 +3010,7 @@ body.app-page .card table:not(.book-cal) {
     border-radius: 14px;
     padding: 12px 14px 10px;
     margin-bottom: 12px;
+    overflow: hidden;
   }
 
   table.stack-table td {
@@ -3012,6 +3021,7 @@ body.app-page .card table:not(.book-cal) {
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
     text-align: right;
+    min-width: 0;
   }
 
   table.stack-table td:last-child {
@@ -3030,11 +3040,40 @@ body.app-page .card table:not(.book-cal) {
     color: var(--ink-soft);
     text-align: left;
     flex: 0 0 38%;
+    max-width: 38%;
   }
 
   table.stack-table td:last-child::before {
     display: block;
     margin-bottom: 8px;
+    max-width: none;
+  }
+
+  table.stack-table .stack-value {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .35rem;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  table.stack-table .media-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .2rem;
+    max-width: 100%;
+  }
+
+  table.stack-table .media-links .linkish {
+    margin: 0;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: right;
   }
 
   table.stack-table .actions {
@@ -5509,6 +5548,10 @@ a.review-card:hover {
   box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
 }
 
+.header-back[hidden] {
+  display: none !important;
+}
+
 .header-back svg {
   display: block;
   transform: translateX(-1px);
@@ -5923,6 +5966,14 @@ body.ai-page main > .container { max-width: 1180px; }
   .book-category-tab { grid-template-columns: 1fr; justify-items: center; min-height: 74px; padding: 8px 4px; font-size: .72rem; text-align: center; }
   .book-service-options, .book-place-options { grid-template-columns: 1fr; }
   .book-service-option { min-height: 78px; }
-  .book-step-actions { align-items: stretch; }
-  .book-step-next, .book-confirm { justify-content: center; }
+  .book-step-actions { align-items: stretch; flex-wrap: wrap; }
+  .book-step-next, .book-confirm { justify-content: center; width: 100%; }
+  .book-time-picker-head { flex-direction: column; align-items: flex-start; }
+  .book-summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .book-summary-row strong { text-align: left; overflow-wrap: anywhere; }
+  .book-ai-reference { flex-wrap: wrap; }
 }
