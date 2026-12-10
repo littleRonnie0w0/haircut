@@ -28,19 +28,16 @@
                 <tr>
                     <td data-label="Fecha / Hora">{{ $reserva->fecha->format('d/m/Y') }} · {{ substr($reserva->hora, 0, 5) }}</td>
                     <td data-label="Servicio">
-                        <div class="stack-value">
-                            <span>{{ $reserva->servicio->nombre }}</span>
-                            @if($fotoUrls !== [] || $simUrl)
-                                <div class="media-links">
-                                    @foreach($fotoUrls as $i => $fotoUrl)
-                                        <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $fotoUrl }}" data-gallery-alt="Tu foto de referencia {{ $i + 1 }}" data-no-loader>Ver referencia{{ count($fotoUrls) > 1 ? ' '.($i + 1) : '' }}</button>
-                                    @endforeach
-                                    @if($simUrl)
-                                        <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $simUrl }}" data-gallery-alt="Simulación adjunta" data-no-loader>Ver simulación</button>
-                                    @endif
-                                </div>
+                        {{ $reserva->servicio->nombre }}
+                        @if($fotoUrls !== [] || $simUrl)
+                            <br>
+                            @foreach($fotoUrls as $i => $fotoUrl)
+                                <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $fotoUrl }}" data-gallery-alt="Tu foto de referencia {{ $i + 1 }}" data-no-loader>Ver referencia {{ count($fotoUrls) > 1 ? $i + 1 : '' }}</button>
+                            @endforeach
+                            @if($simUrl)
+                                <button type="button" class="linkish" data-gallery-open data-gallery-src="{{ $simUrl }}" data-gallery-alt="Simulación adjunta" data-no-loader>Ver simulación adjunta</button>
                             @endif
-                        </div>
+                        @endif
                     </td>
                     <td data-label="Lugar">{{ \App\Support\Format::lugar($reserva->lugar) }}</td>
                     <td data-label="Estado"><span class="status {{ \App\Support\Format::estadoClase($reserva->estado) }}">{{ \App\Support\Format::estado($reserva->estado) }}</span></td>
